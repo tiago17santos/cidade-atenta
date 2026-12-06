@@ -77,3 +77,7 @@ class LoginView(APIView):
             "expires_in": settings.JWT_ACCESS_MINUTES * 60,
             "user": public_user(user),
         })
+
+class MeView(APIView):
+    def get(self, request):
+        return Response(public_user(request.user.doc))
