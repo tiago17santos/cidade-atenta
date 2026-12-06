@@ -1,7 +1,8 @@
 from django.urls import path
 
-from accounts.views import RegisterView
+from accounts.views import RegisterView, LoginView
 
 urlpatterns = [
     path("auth/register/", RegisterView.as_view()),
+    path("auth/login/", LoginView.as_view()),
 ]

@@ -22,3 +22,10 @@ class RegisterSerializer(serializers.Serializer):
     def validate_password(self, value):
         validate_password(value)  # regras do AUTH_PASSWORD_VALIDATORS do settings
         return value
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+
+    def validate_email(self, value):
+        return value.strip().lower()
